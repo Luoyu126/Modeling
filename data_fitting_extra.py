@@ -21,7 +21,7 @@ e_oo = 6.78
 
 # n1：复数
 def n1(w, r_l1, r_t1, r_p1, w_p1):
-    fra1 = (w_l**2 - w**2 + r_l1 * 1j) / (w_t**2 - w**2 + r_t1 * 1j)
+    fra1 = (w_l**2 - w**2 + r_l1 * 1j* w) / (w_t**2 - w**2 + r_t1 * 1j* w)
     fra2 = (w_p1**2) / (w * (w + r_p1 * 1j))
     return np.sqrt(e_oo * (fra1 - fra2))  # 这里np.sqrt()函数可以返回复数的平方根
 
@@ -29,7 +29,7 @@ def n1(w, r_l1, r_t1, r_p1, w_p1):
 #  r_01：复数
 def r_01(w, r_l1, r_t1, r_p1, w_p1):
     n1_val = n1(w, r_l1, r_t1, r_p1, w_p1)
-    print("n1_val:", ", ".join(f"{x:.6f}" for x in np.real(n1_val)))  # 打印n1_val的实部
+    #print("n1_val:", ", ".join(f"{x:.6f}" for x in np.real(n1_val)))  # 打印n1_val的实部
     cos_t = np.sqrt(1 - (np.sin(np.deg2rad(10)) / np.real(n1_val)) ** 2)
     cos_i = np.cos(np.deg2rad(10))
     return (cos_i - n1_val * cos_t) / (cos_i + n1_val * cos_t)
@@ -37,7 +37,7 @@ def r_01(w, r_l1, r_t1, r_p1, w_p1):
 
 # n2：复数
 def n2(w, r_l2, r_t2, r_p2, w_p2):
-    fra1 = (w_l**2 - w**2 + r_l2 * 1j) / (w_t**2 - w**2 + r_t2 * 1j)
+    fra1 = (w_l**2 - w**2 + r_l2 * 1j* w) / (w_t**2 - w**2 + r_t2 * 1j* w)
     fra2 = (w_p2**2) / (w * (w + r_p2 * 1j))
     return np.sqrt(e_oo * (fra1 - fra2))  # 这里np.sqrt()函数可以返回复数的平方根
 
@@ -47,8 +47,8 @@ def r_12(w, r_l1, r_t1, r_p1, w_p1, r_l2, r_t2, r_p2, w_p2):
     n1_val = n1(w, r_l1, r_t1, r_p1, w_p1)  # n1函数的返回值是复数
     n2_val = n2(w, r_l2, r_t2, r_p2, w_p2)  # n2函数的返回值是复数
 
-    print("n1_val:", ", ".join(f"{x:.6f}" for x in np.real(n1_val)))
-    print("n2_val:", ", ".join(f"{x:.6f}" for x in np.real(n2_val)))
+    #print("n1_val:", ", ".join(f"{x:.6f}" for x in np.real(n1_val)))
+    #print("n2_val:", ", ".join(f"{x:.6f}" for x in np.real(n2_val)))
 
     cos_t = np.sqrt(1 - (np.sin(np.deg2rad(10)) / np.real(n1_val)) ** 2)
     cos_s = np.sqrt(1 - (np.sin(np.deg2rad(10)) / np.real(n2_val)) ** 2)
